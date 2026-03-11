@@ -1,0 +1,878 @@
+{
+  "info": {
+    "_postman_id": "fb137592-389f-4e30-b53f-f04c8b1b9025",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53076688",
+    "_collection_link": "https://go.postman.co/collection/53076688-fb137592-389f-4e30-b53f-f04c8b1b9025?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Post Hotel 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200 or 201\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              "",
+              "const json = pm.response.json();",
+              "",
+              "pm.test(\"Hotel 1: name is correct\", function () {",
+              "    pm.expect(json.name).to.eql(\"DoubleTree by Hilton Minsk\");",
+              "});",
+              "",
+              "pm.test(\"Hotel 1: brand is correct\", function () {",
+              "    pm.expect(json.brand).to.eql(\"Hilton\");",
+              "});",
+              "",
+              "pm.test(\"Hotel 1: city is correct\", function () {",
+              "    pm.expect(json.address.city).to.eql(\"Minsk\");",
+              "});",
+              "",
+              "pm.test(\"Hotel 1: amenities are correct\", function () {",
+              "    pm.expect(json.amenities).to.include.members([\"parking\", \"wifi\", \"gym\"]);",
+              "});",
+              "",
+              "pm.test(\"Hotel 1: arrival times are correct\", function () {",
+              "    pm.expect(json.arrivalTime.checkIn).to.eql(\"14:00\");",
+              "    pm.expect(json.arrivalTime.checkOut).to.eql(\"12:00\");",
+              "});",
+              "",
+              "pm.test(\"Hotel 1: contacts are correct\", function () {",
+              "    pm.expect(json.contacts.email).to.eql(\"info@hiltonminsk.com\");",
+              "    pm.expect(json.contacts.phone).to.eql(\"+375 17 309-80-00\");",
+              "});",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"DoubleTree by Hilton Minsk\",\n  \"description\": \"Modern hotel in the heart of Minsk with skyline views.\",\n  \"brand\": \"Hilton\",\n  \"address\": {\n    \"houseNumber\": 9,\n    \"street\": \"Pobediteley Avenue\",\n    \"city\": \"Minsk\",\n    \"country\": \"Belarus\",\n    \"postCode\": \"220004\"\n  },\n  \"contacts\": {\n    \"phone\": \"+375 17 309-80-00\",\n    \"email\": \"info@hiltonminsk.com\"\n  },\n  \"arrivalTime\": {\n    \"checkIn\": \"14:00\",\n    \"checkOut\": \"12:00\"\n  },\n  \"amenities\": [\"wifi\", \"parking\", \"gym\"]\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8092/property-view/hotels",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8092",
+          "path": [
+            "property-view",
+            "hotels"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    },
+    {
+      "name": "Post Hotel 2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200 or 201\", function () {\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+              "});\r",
+              "\r",
+              "const json = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Hotel 2: name is correct\", function () {\r",
+              "    pm.expect(json.name).to.eql(\"Berlin Marriott Hotel\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Hotel 2: brand is correct\", function () {\r",
+              "    pm.expect(json.brand).to.eql(\"Marriott\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Hotel 2: city is correct\", function () {\r",
+              "    pm.expect(json.address.city).to.eql(\"Berlin\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Hotel 2: amenities are correct\", function () {\r",
+              "    pm.expect(json.amenities).to.include.members([\"wifi\", \"spa\", \"pool\"]);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Hotel 2: arrival times are correct\", function () {\r",
+              "    pm.expect(json.arrivalTime.checkIn).to.eql(\"15:00\");\r",
+              "    pm.expect(json.arrivalTime.checkOut).to.eql(\"11:00\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Hotel 2: contacts are correct\", function () {\r",
+              "    pm.expect(json.contacts.email).to.eql(\"contact@marriottberlin.com\");\r",
+              "    pm.expect(json.contacts.phone).to.eql(\"+49 30 220000\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Berlin Marriott Hotel\",\r\n  \"description\": \"Upscale hotel located near Potsdamer Platz.\",\r\n  \"brand\": \"Marriott\",\r\n  \"address\": {\r\n    \"houseNumber\": 10,\r\n    \"street\": \"Inge-Beisheim-Platz\",\r\n    \"city\": \"Berlin\",\r\n    \"country\": \"Germany\",\r\n    \"postCode\": \"10785\"\r\n  },\r\n  \"contacts\": {\r\n    \"phone\": \"+49 30 220000\",\r\n    \"email\": \"contact@marriottberlin.com\"\r\n  },\r\n  \"arrivalTime\": {\r\n    \"checkIn\": \"15:00\",\r\n    \"checkOut\": \"11:00\"\r\n  },\r\n  \"amenities\": [\"wifi\", \"spa\", \"pool\"]\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8092/property-view/hotels",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8092",
+          "path": [
+            "property-view",
+            "hotels"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add amenities Hotel 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "\r",
+              "const json = pm.response.json();\r",
+              "\r",
+              "const originalAmenities = [\"parking\", \"wifi\", \"gym\"];\r",
+              "\r",
+              "const addedAmenities = [\"sauna\", \"bar\"];\r",
+              "\r",
+              "pm.test(\"Hotel ID is still 1\", function () {\r",
+              "    pm.expect(json.id).to.eql(1);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Original amenities are still present\", function () {\r",
+              "    originalAmenities.forEach(a => {\r",
+              "        pm.expect(json.amenities).to.include(a);\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "pm.test(\"New amenities were added\", function () {\r",
+              "    addedAmenities.forEach(a => {\r",
+              "        pm.expect(json.amenities).to.include(a);\r",
+              "    });\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "[\"sauna\", \"bar\"]\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8092/property-view/hotels/1/amenities",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8092",
+          "path": [
+            "property-view",
+            "hotels",
+            "1",
+            "amenities"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get all hotels",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "\r",
+              "const hotels = pm.response.json();\r",
+              "\r",
+              "pm.test(\"At least 2 hotels exist\", function () {\r",
+              "    pm.expect(hotels.length).to.be.at.least(2);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Hotel 1 exists\", function () {\r",
+              "    const h1 = hotels.find(h => h.id === 1);\r",
+              "    pm.expect(h1).to.exist;\r",
+              "    pm.expect(h1.name).to.eql(\"DoubleTree by Hilton Minsk\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Hotel 2 exists\", function () {\r",
+              "    const h2 = hotels.find(h => h.id === 2);\r",
+              "    pm.expect(h2).to.exist;\r",
+              "    pm.expect(h2.name).to.eql(\"Berlin Marriott Hotel\");\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8092/property-view/hotels",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8092",
+          "path": [
+            "property-view",
+            "hotels"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get hotel ID = 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "\r",
+              "const json = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Hotel 1: correct name\", function () {\r",
+              "    pm.expect(json.name).to.eql(\"DoubleTree by Hilton Minsk\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Hotel 1: correct city\", function () {\r",
+              "    pm.expect(json.address.city).to.eql(\"Minsk\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Hotel 1: amenities include added ones\", function () {\r",
+              "    pm.expect(json.amenities).to.include.members([\"parking\", \"wifi\", \"gym\"]);\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8092/property-view/hotels/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8092",
+          "path": [
+            "property-view",
+            "hotels",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search by name",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "\r",
+              "const results = pm.response.json();\r",
+              "\r",
+              "pm.test(\"At least one Hilton hotel found\", function () {\r",
+              "    pm.expect(results.length).to.be.at.least(1);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Correct hotel returned\", function () {\r",
+              "    pm.expect(results[0].brand).to.eql(\"Hilton\");\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8092/property-view/hotels/search/name?name=hilton",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8092",
+          "path": [
+            "property-view",
+            "hotels",
+            "search",
+            "name"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "hilton"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search by brand",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "\r",
+              "const results = pm.response.json();\r",
+              "\r",
+              "pm.test(\"At least one Marriott hotel found\", function () {\r",
+              "    pm.expect(results.length).to.be.at.least(1);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Correct hotel returned\", function () {\r",
+              "    pm.expect(results[0].name).to.eql(\"DoubleTree by Hilton Minsk\");\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8092/property-view/hotels/search/brand?brand=hilton",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8092",
+          "path": [
+            "property-view",
+            "hotels",
+            "search",
+            "brand"
+          ],
+          "query": [
+            {
+              "key": "brand",
+              "value": "hilton"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search by city",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "\r",
+              "const results = pm.response.json();\r",
+              "\r",
+              "pm.test(\"At least one hotel in Berlin\", function () {\r",
+              "    pm.expect(results.length).to.be.at.least(1);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Correct hotel returned\", function () {\r",
+              "    pm.expect(results[0].brand).to.eql(\"Hilton\");\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8092/property-view/hotels/search/city?city=minsk",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8092",
+          "path": [
+            "property-view",
+            "hotels",
+            "search",
+            "city"
+          ],
+          "query": [
+            {
+              "key": "city",
+              "value": "minsk"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search By country",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "\r",
+              "const results = pm.response.json();\r",
+              "\r",
+              "pm.test(\"At least one hotel in Belarus\", function () {\r",
+              "    pm.expect(results.length).to.be.at.least(1);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Correct hotel returned\", function () {\r",
+              "    pm.expect(results[0].name).to.eql(\"DoubleTree by Hilton Minsk\");\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8092/property-view/hotels/search/country?country=belarus",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8092",
+          "path": [
+            "property-view",
+            "hotels",
+            "search",
+            "country"
+          ],
+          "query": [
+            {
+              "key": "country",
+              "value": "belarus"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search by amenity",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "\r",
+              "const results = pm.response.json();\r",
+              "\r",
+              "pm.test(\"At least one hotel with wifi\", function () {\r",
+              "    pm.expect(results.length).to.be.at.least(1);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Both hotels have wifi\", function () {\r",
+              "    const names = results.map(h => h.name);\r",
+              "    pm.expect(names).to.include(\"DoubleTree by Hilton Minsk\");\r",
+              "    pm.expect(names).to.include(\"Berlin Marriott Hotel\");\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8092/property-view/hotels/search/amenity?amenity=wifi",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8092",
+          "path": [
+            "property-view",
+            "hotels",
+            "search",
+            "amenity"
+          ],
+          "query": [
+            {
+              "key": "amenity",
+              "value": "wifi"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Combined Search",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "\r",
+              "const results = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Exactly one Hilton hotel returned\", function () {\r",
+              "    pm.expect(results.length).to.eql(1);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Correct hotel returned\", function () {\r",
+              "    pm.expect(results[0].name).to.eql(\"DoubleTree by Hilton Minsk\");\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8092/property-view/hotels/search/name-brand?brand=hilton&name=hilton",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8092",
+          "path": [
+            "property-view",
+            "hotels",
+            "search",
+            "name-brand"
+          ],
+          "query": [
+            {
+              "key": "brand",
+              "value": "hilton"
+            },
+            {
+              "key": "name",
+              "value": "hilton"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Histogram by brand",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "\r",
+              "const json = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Histogram contains Hilton\", function () {\r",
+              "    pm.expect(json).to.have.property(\"Hilton\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Histogram contains Marriott\", function () {\r",
+              "    pm.expect(json).to.have.property(\"Marriott\");\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8092/property-view/hotels/histogram?type=brand",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8092",
+          "path": [
+            "property-view",
+            "hotels",
+            "histogram"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "brand"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Histogram by city",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "\r",
+              "const json = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Histogram contains Minsk\", function () {\r",
+              "    pm.expect(json).to.have.property(\"Minsk\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Histogram contains Berlin\", function () {\r",
+              "    pm.expect(json).to.have.property(\"Berlin\");\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8092/property-view/hotels/histogram?type=city",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8092",
+          "path": [
+            "property-view",
+            "hotels",
+            "histogram"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "city"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Histogram by country",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "\r",
+              "const json = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Histogram contains Belarus\", function () {\r",
+              "    pm.expect(json).to.have.property(\"Belarus\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Histogram contains Germany\", function () {\r",
+              "    pm.expect(json).to.have.property(\"Germany\");\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8092/property-view/hotels/histogram?type=country",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8092",
+          "path": [
+            "property-view",
+            "hotels",
+            "histogram"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "country"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Histogram by amenities",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "\r",
+              "const json = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Histogram contains wifi\", function () {\r",
+              "    pm.expect(json).to.have.property(\"wifi\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Histogram contains parking\", function () {\r",
+              "    pm.expect(json).to.have.property(\"parking\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Histogram contains spa\", function () {\r",
+              "    pm.expect(json).to.have.property(\"spa\");\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8092/property-view/hotels/histogram?type=amenities",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8092",
+          "path": [
+            "property-view",
+            "hotels",
+            "histogram"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "amenities"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
